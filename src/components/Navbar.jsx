@@ -90,9 +90,9 @@ function Navbar() {
               </a>
             </li>
             <li className="nav-item">
-              <a className="nav-link fw-semibold px-3 py-2 rounded" href="#">
+              {/* <a className="nav-link fw-semibold px-3 py-2 rounded" href="#">
                 Security
-              </a>
+              </a> */}
             </li>
             <li className="nav-item">
               <Link className="nav-link fw-semibold px-3 py-2 rounded" to={'/aboutme'}>
