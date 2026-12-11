@@ -85,7 +85,7 @@ function Navbar() {
               </Link>
             </li>
             <li className="nav-item">
-              <a className="nav-link fw-semibold px-3 py-2 rounded" href="#skills">
+              <a className="nav-link fw-semibold px-3 py-2 rounded" href="/#skills">
                 Skills
               </a>
             </li>
