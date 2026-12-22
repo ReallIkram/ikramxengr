@@ -11,4 +11,4 @@ export const routes = createBrowserRouter([
     path: "/aboutme",
     element: <About />,
   },
-]);
+], { basename: import.meta.env.BASE_URL });
