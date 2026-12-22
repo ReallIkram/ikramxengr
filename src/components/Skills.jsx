@@ -3,6 +3,9 @@ import {
   FaCode,
   FaDatabase,
   FaTools,
+  FaMobileAlt,
+  FaBrain,
+  FaNetworkWired,
   FaCheckCircle,
 } from "react-icons/fa";
 
@@ -11,46 +14,43 @@ import { useTheme } from "../Context/ThemeContext";
 function Skills() {
   const { bg } = useTheme() || { bg: false };
 
-  // UPDATED WITH YOUR ACTUAL SKILLS
   const skillCategories = [
     {
       title: "Frontend Development",
       icon: <FaCode className="text-success fs-3" />,
-      description:
-        "Building responsive, interactive, and modern web interfaces with clean UI structures.",
-      skills: [
-        { name: "React.js", level: 92 },
-        { name: "JavaScript (ES6+)", level: 88 },
-        { name: "HTML5 & CSS3", level: 95 },
-        { name: "Bootstrap", level: 94 },
-      ],
+      description: "Responsive, accessible web applications and modern user interfaces.",
+      skills: ["React.js","JavaScript (ES6+)","HTML5 & CSS3","Tailwind CSS","Bootstrap","Vite","Responsive Design","React Router"],
     },
-
     {
       title: "Backend & Databases",
       icon: <FaDatabase className="text-success fs-3" />,
-      description:
-        "Developing scalable APIs, database structures, and efficient backend systems.",
-      skills: [
-        { name: "Node.js / Express.js", level: 82 },
-        { name: "MongoDB", level: 78 },
-        { name: "Firebase", level: 80 },
-        { name: "REST APIs", level: 86 },
-      ],
+      description: "REST APIs, real-time communication, data storage and server-side debugging.",
+      skills: ["Node.js / Express.js","Python / FastAPI","REST API Integration","Socket.IO / WebSockets","MongoDB","SQLite","Firebase","API Debugging"],
     },
-
     {
-      title: "Programming & Tools",
-      icon: <FaTools className="text-success fs-3" />,
-      description:
-        "Using modern development tools and technologies to streamline workflows and deployment.",
-      skills: [
-        { name: "Java", level: 74 },
-        { name: "Flutter", level: 72 },
-        { name: "Git & GitHub", level: 90 },
-        { name: "Responsive Design", level: 93 },
-      ],
+      title: "Mobile Development",
+      icon: <FaMobileAlt className="text-success fs-3" />,
+      description: "Cross-platform applications with device integration and local data handling.",
+      skills: ["Flutter","Dart","Android Development","Firebase Integration","Riverpod","SMS Parsing","Local Data Storage","ADB"],
     },
+    {
+      title: "AI, ML & Data Science",
+      icon: <FaBrain className="text-success fs-3" />,
+      description: "Applied machine learning, computer vision, semantic search and data analysis.",
+      skills: ["Python","PyTorch / CNNs / MNIST","YOLO / CLIP","LangChain / LLM Integration","Semantic Embeddings / Cosine Similarity","R / Data Analysis","ONNX","Data Visualization"],
+    },
+    {
+      title: "Networking & SDN",
+      icon: <FaNetworkWired className="text-success fs-3" />,
+      description: "Software-defined networks, network simulation, remote configuration and telemetry.",
+      skills: ["Mininet / MiniEdit","Open vSwitch (OVS)","OpenFlow","Ryu Controller","SDN","TCP/IP & Subnetting","Remote Switch & DHCP Configuration","Network Auditing & Telemetry"],
+    },
+    {
+      title: "Development & Deployment",
+      icon: <FaTools className="text-success fs-3" />,
+      description: "Version control, deployment, automation, troubleshooting and development environments.",
+      skills: ["Git / GitHub","GitHub Actions / Pages","Vercel / Render","Linux / Ubuntu","Java","Unity / NavMesh","Electron","Bug Fixing & Debugging","Software Testing"],
+    }
   ];
 
   return (
@@ -101,9 +101,7 @@ function Skills() {
               lineHeight: "1.8",
             }}
           >
-            A collection of technologies and development tools I
-            use to create scalable, responsive, and modern digital
-            experiences.
+            Technologies I use across full-stack development, mobile applications, artificial intelligence, data science, networking and deployment.
           </p>
 
         </div>
@@ -206,64 +204,14 @@ function Skills() {
                 </p>
 
                 {/* SKILL ITEMS */}
-                <div className="d-flex flex-column gap-4">
-
-                  {category.skills.map((skill, sIndex) => (
-                    <div key={sIndex}>
-
-                      <div className="d-flex justify-content-between align-items-center mb-2">
-
-                        <span
-                          className={`fw-semibold small d-flex align-items-center gap-2 ${
-                            bg ? "text-white" : "text-dark"
-                          }`}
-                        >
-                          <FaCheckCircle
-                            size={12}
-                            className="text-success"
-                          />
-                          {skill.name}
-                        </span>
-
-                        <span
-                          className={`small fw-medium ${
-                            bg
-                              ? "text-white-50"
-                              : "text-muted"
-                          }`}
-                        >
-                          {skill.level}%
-                        </span>
-
-                      </div>
-
-                      {/* PROGRESS BAR */}
-                      <div
-                        className="progress rounded-pill overflow-hidden"
-                        style={{
-                          height: "7px",
-                          backgroundColor: bg
-                            ? "#2a2e33"
-                            : "#e9ecef",
-                        }}
-                      >
-
-                        <div
-                          className="progress-bar bg-success rounded-pill"
-                          role="progressbar"
-                          style={{
-                            width: `${skill.level}%`,
-                            transition:
-                              "width 1s ease-in-out",
-                          }}
-                        ></div>
-
-                      </div>
-
-                    </div>
+                <ul className="list-unstyled d-flex flex-column gap-2 mb-0">
+                  {category.skills.map((skill) => (
+                    <li key={skill} className={`fw-semibold small d-flex align-items-start gap-2 ${bg ? "text-white" : "text-dark"}`}>
+                      <FaCheckCircle size={13} className="text-success flex-shrink-0 mt-1" aria-hidden="true" />
+                      <span>{skill}</span>
+                    </li>
                   ))}
-
-                </div>
+                </ul>
 
               </div>
 
