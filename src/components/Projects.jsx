@@ -8,6 +8,7 @@ import {
   Monitor,
   Terminal,
 } from "lucide-react";
+import { projects } from "../data/portfolioData";
 import { useTheme } from "../Context/ThemeContext";
 
 const Projects = () => {
@@ -26,44 +27,7 @@ const Projects = () => {
     };
   }, [activeProject]);
 
-  const projects = [
-    {
-      id: 1,
-      title: "Web Interaction System",
-      category: "Real-Time Full Stack App",
-      shortDesc:
-        "Low-latency real-time chat system built using Socket.io and modern web stack.",
-      longDesc:
-        "Web Interaction System is a real-time messaging platform designed for speed, reliability, and scalability. It uses Socket.io to enable instant communication, secure message delivery, and smooth UI updates. The project demonstrates full-stack architecture including frontend, backend, and WebSocket communication.",
-      liveLink: "https://kwick-web-interaction.vercel.app/",
-      githubLink: "https://github.com/IKRAM-ULLAH-4/Web-Interaction-System.git",
-      stack: ["React", "Node.js", "Socket.io", "Express", "Tailwind CSS"],
-    },
-    {
-      id: 2,
-      title: "Crypto Infinity",
-      category: "Web3 Marketing Platform",
-      shortDesc:
-        "Professional crypto marketing agency website built to generate leads and build Web3 trust.",
-      longDesc:
-        "Crypto Infinity is a modern Web3 marketing agency platform created to help blockchain startups grow. It includes conversion-optimized layouts, branding, service pages, and SEO-friendly structure. The platform is designed to build authority, capture leads, and turn crypto projects into paying clients.",
-      liveLink: "https://cryptoinfinity.space",
-      githubLink: "https://github.com/IKRAM-ULLAH-4/crypto-infinity0.git",
-      stack: ["React", "Vite", "Tailwind CSS", "Vercel", "SEO"],
-    },
-    {
-      id: 3,
-      title: "MNIST Digit Recognition",
-      category: "AI / Machine Learning",
-      shortDesc:
-        "Handwritten digit recognition using a PyTorch CNN trained on the MNIST dataset.",
-      longDesc:
-        "An AI-powered handwritten digit recognition system built with React, PyTorch, FastAPI, and a CNN trained on the MNIST dataset. Users can draw a digit and receive the predicted digit with confidence probabilities.",
-      liveLink: "https://reallikram.github.io/MNIST-Digit-Recognition/",
-      githubLink: "https://github.com/ReallIkram/MNIST-Digit-Recognition",
-      stack: ["React", "Vite", "PyTorch", "FastAPI", "CNN", "MNIST"],
-    },
-  ];
+
 
   return (
     <section
@@ -91,7 +55,7 @@ const Projects = () => {
         {/* PROJECTS GRID */}
         <div className="row g-4 justify-content-center">
           {projects.map((project) => (
-            <div className="col-12 col-md-6 col-lg-6" key={project.id}>
+            <div className="col-12 col-md-6 col-lg-6" key={project.id} id={`project-${project.id}`} style={{ scrollMarginTop: "100px" }}>
               <div
                 className={`card h-100 overflow-hidden border-0 rounded-4 shadow-sm portfolio-custom-card ${
                   bg ? "bg-gradient-dark text-white" : "bg-white text-dark"

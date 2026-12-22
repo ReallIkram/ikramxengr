@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useState } from "react";
+import { searchPortfolio } from "../data/portfolioData";
 import { FaMoon, FaSun } from "react-icons/fa";
 import logo from "../assets/IkramUllah.jpg";
 import { useTheme } from "../Context/ThemeContext";
@@ -7,6 +8,27 @@ import { Link } from "react-router-dom";
 function Navbar() {
   // Safe destructuring with fallback to prevent undefined crashes
   const { bg, setbg } = useTheme() || { bg: false, setbg: () => {} };
+
+  const [query, setQuery] = useState("");
+  const [showResults, setShowResults] = useState(false);
+  const results = searchPortfolio(query);
+  const hrefFor = (result) => result.path !== undefined
+    ? import.meta.env.BASE_URL + result.path
+    : import.meta.env.BASE_URL + "#" + result.id;
+
+  const submitSearch = (event) => {
+    event.preventDefault();
+    if (!query.trim()) {
+      setShowResults(false);
+      return;
+    }
+    if (results.length === 1 || (results.length > 1 && results[0].score >= 75 && results[0].score > results[1].score)) {
+      setShowResults(false);
+      window.location.assign(hrefFor(results[0]));
+      return;
+    }
+    setShowResults(true);
+  };
 
   const changeTheme = () => {
     setbg(!bg);
@@ -105,13 +127,18 @@ function Navbar() {
           <div className="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-3">
             
             {/* RESPONSIVE SEARCH BAR */}
-            <form className="d-flex position-relative mx-auto mx-lg-0 w-100" role="search" style={{ maxWidth: "300px" }}>
+            <form onSubmit={submitSearch} onKeyDown={(event) => { if (event.key === "Escape") setShowResults(false); }} className="d-flex position-relative mx-auto mx-lg-0 w-100" role="search" style={{ maxWidth: "300px" }}>
               <input
                 className={`form-control pe-5 rounded-pill shadow-none ${
                   bg ? "bg-secondary text-white border-0" : "bg-light text-dark"
                 }`}
                 type="search"
-                placeholder="Search projects..."
+                placeholder="Search portfolio..."
+                value={query}
+                onChange={(event) => { setQuery(event.target.value); setShowResults(Boolean(event.target.value.trim())); }}
+                onFocus={() => { if (query.trim()) setShowResults(true); }}
+                aria-controls="portfolio-search-results"
+                aria-expanded={showResults}
                 aria-label="Search"
               />
               <button
@@ -121,6 +148,20 @@ function Navbar() {
               >
                 Go
               </button>
+              {showResults && (
+                <div id="portfolio-search-results" className={`position-absolute top-100 end-0 mt-2 rounded-3 border shadow-lg overflow-auto ${bg ? "bg-dark border-secondary text-white" : "bg-white text-dark"}`} style={{ width: "min(340px, 85vw)", maxHeight: "340px", zIndex: 1050 }}>
+                  <div className="d-flex align-items-center justify-content-between px-3 py-2 border-bottom">
+                    <small role="status">{results.length ? `${results.length === 12 ? "Top " : ""}${results.length} matching results` : "No matching results"}</small>
+                    <button type="button" aria-label="Close search results" className={`btn-close ${bg ? "btn-close-white" : ""}`} onClick={() => setShowResults(false)} />
+                  </div>
+                  {results.length ? results.map(result => (
+                    <a key={result.id || result.path} href={hrefFor(result)} onClick={() => setShowResults(false)} className={`d-block text-decoration-none px-3 py-2 border-bottom ${bg ? "text-white" : "text-dark"}`}>
+                      <span className="d-block small fw-semibold">{result.title}</span>
+                      <small className={bg ? "text-white-50" : "text-muted"}>{result.subtitle}</small>
+                    </a>
+                  )) : <p className="small m-3">Try MNIST, React, Flutter, or SDN.</p>}
+                </div>
+              )}
             </form>
 
             {/* DESKTOP THEME BUTTON (Hidden on Mobile) */}

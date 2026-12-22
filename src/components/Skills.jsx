@@ -9,49 +9,13 @@ import {
   FaCheckCircle,
 } from "react-icons/fa";
 
+import { skillCategories, slug } from "../data/portfolioData";
 import { useTheme } from "../Context/ThemeContext";
 
 function Skills() {
   const { bg } = useTheme() || { bg: false };
 
-  const skillCategories = [
-    {
-      title: "Frontend Development",
-      icon: <FaCode className="text-success fs-3" />,
-      description: "Responsive, accessible web applications and modern user interfaces.",
-      skills: ["React.js","JavaScript (ES6+)","HTML5 & CSS3","Tailwind CSS","Bootstrap","Vite","Responsive Design","React Router"],
-    },
-    {
-      title: "Backend & Databases",
-      icon: <FaDatabase className="text-success fs-3" />,
-      description: "REST APIs, real-time communication, data storage and server-side debugging.",
-      skills: ["Node.js / Express.js","Python / FastAPI","REST API Integration","Socket.IO / WebSockets","MongoDB","SQLite","Firebase","API Debugging"],
-    },
-    {
-      title: "Mobile Development",
-      icon: <FaMobileAlt className="text-success fs-3" />,
-      description: "Cross-platform applications with device integration and local data handling.",
-      skills: ["Flutter","Dart","Android Development","Firebase Integration","Riverpod","SMS Parsing","Local Data Storage","ADB"],
-    },
-    {
-      title: "AI, ML & Data Science",
-      icon: <FaBrain className="text-success fs-3" />,
-      description: "Applied machine learning, computer vision, semantic search and data analysis.",
-      skills: ["Python","PyTorch / CNNs / MNIST","YOLO / CLIP","LangChain / LLM Integration","Semantic Embeddings / Cosine Similarity","R / Data Analysis","ONNX","Data Visualization"],
-    },
-    {
-      title: "Networking & SDN",
-      icon: <FaNetworkWired className="text-success fs-3" />,
-      description: "Software-defined networks, network simulation, remote configuration and telemetry.",
-      skills: ["Mininet / MiniEdit","Open vSwitch (OVS)","OpenFlow","Ryu Controller","SDN","TCP/IP & Subnetting","Remote Switch & DHCP Configuration","Network Auditing & Telemetry"],
-    },
-    {
-      title: "Development & Deployment",
-      icon: <FaTools className="text-success fs-3" />,
-      description: "Version control, deployment, automation, troubleshooting and development environments.",
-      skills: ["Git / GitHub","GitHub Actions / Pages","Vercel / Render","Linux / Ubuntu","Java","Unity / NavMesh","Electron","Bug Fixing & Debugging","Software Testing"],
-    }
-  ];
+  const icons = { FaCode, FaDatabase, FaMobileAlt, FaBrain, FaNetworkWired, FaTools };
 
   return (
     <section
@@ -112,6 +76,8 @@ function Skills() {
           {skillCategories.map((category, index) => (
             <div
               key={index}
+              id={`category-${slug(category.title)}`}
+              style={{ scrollMarginTop: "100px" }}
               className="col-12 col-md-6 col-lg-4"
             >
 
@@ -166,7 +132,7 @@ function Skills() {
                       height: "60px",
                     }}
                   >
-                    {category.icon}
+                    {React.createElement(icons[category.icon], { className: "text-success fs-3" })}
                   </div>
 
                   <div>
@@ -206,7 +172,7 @@ function Skills() {
                 {/* SKILL ITEMS */}
                 <ul className="list-unstyled d-flex flex-column gap-2 mb-0">
                   {category.skills.map((skill) => (
-                    <li key={skill} className={`fw-semibold small d-flex align-items-start gap-2 ${bg ? "text-white" : "text-dark"}`}>
+                    <li key={skill} id={`skill-${slug(skill)}`} style={{ scrollMarginTop: "110px" }} className={`fw-semibold small d-flex align-items-start gap-2 ${bg ? "text-white" : "text-dark"}`}>
                       <FaCheckCircle size={13} className="text-success flex-shrink-0 mt-1" aria-hidden="true" />
                       <span>{skill}</span>
                     </li>
